@@ -1,0 +1,44 @@
+
+/* Navegação por toque e janelas em telas compactas */
+@media screen and (max-width:1100px), screen and (pointer:coarse){
+  body { -webkit-text-size-adjust:100%; text-size-adjust:100% }
+  input:not([type=checkbox]):not([type=radio]),select,textarea { font-size:16px; min-width:0; max-width:100% }
+  button:not(.metric),select,input:not([type=checkbox]):not([type=radio]),summary { min-height:44px }
+  nav button { white-space:normal; text-align:left; line-height:1.3 }
+  .actions,.section-heading,.filters,.topbar>div,.page-header,.page-footer,.calendar-title { flex-wrap:wrap; row-gap:8px }
+  .actions>*,.panel>*,.form-grid>*,.metrics>*,.project-grid>*,.bottom-grid>*,.filters>*,.page-header>* { min-width:0; max-width:100% }
+  .primary,.actions button,.panel button { white-space:normal; overflow-wrap:anywhere }
+  dialog { max-height:90vh; max-height:calc(100dvh - 24px); overflow:auto; overscroll-behavior:contain; padding:18px }
+  body:has(dialog[open]) { overflow:hidden }
+  dialog,fieldset,form,.page-header,.hero,.metric { overflow-wrap:anywhere }
+  .board { scroll-snap-type:x proximity }
+  .board>* { scroll-snap-align:start }
+  .board,.table-wrap { max-width:100%; overflow-x:auto; overscroll-behavior-x:contain }
+  #toast { bottom:calc(16px + env(safe-area-inset-bottom,0px)); pointer-events:none }
+  .page,aside { padding-bottom:calc(20px + env(safe-area-inset-bottom,0px)) }
+}
+@media screen and (max-width:960px){
+  aside { position:static; width:auto; padding:12px 14px; border:0 }
+  aside .workspace,aside .nav-label,aside .profile,aside .side-note,aside .brand-subtitle,nav button span { display:none }
+  aside .brand { font-size:24px }
+  nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; margin:10px 0 0; overflow:visible }
+  nav button { width:100%; margin:0; padding:5px; justify-content:center; text-align:center; font-size:13px; overflow-wrap:anywhere; background:var(--surface) }
+  main { margin:0 }
+  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .bottom-grid,.project-grid { grid-template-columns:minmax(0,1fr) }
+  .filters select,.filters input { min-width:0 }
+}
+@media screen and (max-width:680px){
+  nav { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  nav button { font-size:12px }
+  .page,.login { padding:16px 12px }
+  .panel,.login .panel,dialog { padding:14px }
+  .hero { flex-wrap:wrap; padding:18px }
+  .form-grid { grid-template-columns:minmax(0,1fr) }
+  .actions>button { flex:1 1 120px }
+  .calendar-grid { gap:2px }
+  .calendar-grid button { padding:2px; font-size:13px }
+  .calendar-grid small { font-size:10px }
+  .board { grid-template-columns:repeat(5,min(80vw,290px)) }
+  .login { margin:0 auto }
+}
